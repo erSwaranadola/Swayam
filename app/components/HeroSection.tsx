@@ -51,7 +51,7 @@ export function HeroSection() {
 
   const particles = useMemo(
     () =>
-      [...Array(42)].map((_, i) => ({
+      [...Array(22)].map((_, i) => ({
         i,
         left: pct(phash(i, 1)),
         top: pct(phash(i, 2)),
@@ -151,22 +151,31 @@ export function HeroSection() {
           initial="hidden"
           animate="show"
           variants={fadeUp}
-          className="mt-14 flex flex-col items-center justify-center gap-5 sm:flex-row sm:gap-6"
+          className="mt-14 flex flex-col items-center justify-center gap-4 sm:flex-row sm:flex-wrap sm:gap-5"
         >
           <MagneticButton
-            href="#movement"
-            className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-gradient-to-r from-sky-600 via-teal-600 to-emerald-600 px-11 py-5 text-base font-semibold text-white shadow-[0_16px_50px_rgba(14,165,233,0.35)] transition-shadow hover:shadow-[0_20px_60px_rgba(45,212,191,0.35)]"
+            href="#join"
+            className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full border border-white/60 bg-white/20 px-10 py-4.5 text-base font-semibold text-white shadow-[0_12px_40px_rgba(14,165,233,0.18),inset_0_1px_0_rgba(255,255,255,0.45)] backdrop-blur-xl transition hover:border-white/75 hover:shadow-[0_16px_48px_rgba(45,212,191,0.22)] md:px-11 md:py-5"
           >
-            <span className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/15 to-transparent opacity-0 transition group-hover:opacity-100" />
-            <span className="relative">Start Your Journey</span>
-            <ArrowRight className="relative h-5 w-5 transition group-hover:translate-x-1" strokeWidth={2.25} />
+            <span className="pointer-events-none absolute inset-0 bg-gradient-to-r from-sky-500/75 via-teal-500/65 to-emerald-500/75" />
+            <span className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/25 to-transparent opacity-80" />
+            <span className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/20 to-transparent opacity-0 transition group-hover:opacity-100" />
+            <span className="relative z-[1]">Partner with us</span>
+            <ArrowRight className="relative z-[1] h-5 w-5 transition group-hover:translate-x-1" strokeWidth={2.25} />
           </MagneticButton>
 
           <MagneticButton
-            href="#impact"
-            className="rounded-full border border-sky-300/70 bg-white/55 px-10 py-4.5 text-sm font-semibold text-sky-950 shadow-sm backdrop-blur-xl transition hover:border-emerald-400/50 hover:bg-white/75"
+            href="mailto:hello@swayam.example?subject=Support%20Swayam"
+            className="relative inline-flex items-center justify-center rounded-full border border-white/40 bg-white/10 px-10 py-4.5 text-sm font-semibold text-sky-950 shadow-[0_10px_36px_rgba(14,165,233,0.08),inset_0_1px_0_rgba(255,255,255,0.35)] backdrop-blur-xl transition hover:border-white/55 hover:bg-white/18"
           >
-            Create Change
+            Support us
+          </MagneticButton>
+
+          <MagneticButton
+            href="#movement"
+            className="relative inline-flex items-center justify-center rounded-full border border-white/40 bg-white/10 px-10 py-4.5 text-sm font-semibold text-sky-950 shadow-[0_10px_36px_rgba(14,165,233,0.08),inset_0_1px_0_rgba(255,255,255,0.35)] backdrop-blur-xl transition hover:border-white/55 hover:bg-white/18"
+          >
+            About us
           </MagneticButton>
         </motion.div>
 

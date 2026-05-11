@@ -63,6 +63,7 @@ body {
 /* Lenis — smooth scroll without fighting reduced-motion users */
 html.lenis {
   height: auto;
+  scroll-behavior: auto !important;
 }
 .lenis.lenis-smooth {
   scroll-behavior: auto !important;

@@ -49,7 +49,7 @@ export function MovementTimeline() {
       trigger: section,
       start: "top 75%",
       end: "bottom 35%",
-      scrub: 1.2,
+      scrub: 0.55,
       onUpdate: (self) => {
         path.style.strokeDashoffset = `${length * (1 - self.progress)}`;
       },

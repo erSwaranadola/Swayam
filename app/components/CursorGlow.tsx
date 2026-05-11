@@ -6,8 +6,8 @@ import { useEffect } from "react";
 export function CursorGlow() {
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
-  const sx = useSpring(mx, { stiffness: 280, damping: 38, mass: 0.4 });
-  const sy = useSpring(my, { stiffness: 280, damping: 38, mass: 0.4 });
+  const sx = useSpring(mx, { stiffness: 320, damping: 48, mass: 0.35 });
+  const sy = useSpring(my, { stiffness: 320, damping: 48, mass: 0.35 });
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -25,7 +25,7 @@ export function CursorGlow() {
     return () => window.removeEventListener("pointermove", onMove);
   }, [mx, my]);
 
-  const background = useMotionTemplate`radial-gradient(580px circle at ${sx}px ${sy}px, rgba(56,189,248,0.13), transparent 46%)`;
+  const background = useMotionTemplate`radial-gradient(420px circle at ${sx}px ${sy}px, rgba(56,189,248,0.09), transparent 48%)`;
 
   return (
     <motion.div

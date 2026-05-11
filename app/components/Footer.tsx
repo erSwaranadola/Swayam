@@ -6,7 +6,7 @@ import { Briefcase, Camera, Mail, Send, Terminal } from "lucide-react";
 const nav = [
   { href: "#movement", label: "Movement" },
   { href: "#impact", label: "Impact" },
-  { href: "#voices", label: "Stories" },
+  { href: "#team", label: "Team" },
   { href: "#join", label: "Connect" },
 ];
 

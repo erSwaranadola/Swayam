@@ -13,9 +13,15 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const lenis = new Lenis({
-      duration: 1.35,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      /** Snappier than default ~1s — less “laggy” wheel feel */
+      duration: 0.72,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -12 * t)),
       smoothWheel: true,
+      /** Nudge wheel/trackpad so each tick travels a bit farther */
+      wheelMultiplier: 1.12,
+      touchMultiplier: 1,
+      /** Higher lerp = scroll position catches up faster (default ~0.075–0.1) */
+      lerp: 0.11,
     });
 
     lenis.on("scroll", ScrollTrigger.update);

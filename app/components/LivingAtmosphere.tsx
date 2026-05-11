@@ -22,11 +22,11 @@ function Orb({
   fy: number;
   className: string;
 }) {
-  const x = useTransform(sx, (v) => v * fx * 48);
-  const y = useTransform(sy, (v) => v * fy * 40);
+  const x = useTransform(sx, (v) => v * fx * 36);
+  const y = useTransform(sy, (v) => v * fy * 30);
   return (
     <motion.div
-      className={`pointer-events-none absolute rounded-full blur-[100px] will-change-transform ${className}`}
+      className={`pointer-events-none absolute rounded-full blur-[72px] will-change-transform ${className}`}
       style={{ x, y }}
     />
   );
@@ -50,7 +50,8 @@ export function LivingAtmosphere() {
     return () => window.removeEventListener("pointermove", onMove);
   }, [nx, ny]);
 
-  const spring = { stiffness: 28, damping: 32, mass: 0.85 };
+  /** Stiffer spring = less continuous drift redraw while moving the pointer */
+  const spring = { stiffness: 42, damping: 38, mass: 0.72 };
   const sx = useSpring(nx, spring);
   const sy = useSpring(ny, spring);
 
@@ -65,13 +66,12 @@ export function LivingAtmosphere() {
 
       <Orb sx={sx} sy={sy} fx={1.1} fy={0.9} className="-left-[20%] top-[10%] h-[min(90vw,520px)] w-[min(90vw,520px)] bg-sky-300/50" />
       <Orb sx={sx} sy={sy} fx={-0.9} fy={1} className="right-[-15%] top-[35%] h-[min(85vw,480px)] w-[min(85vw,480px)] bg-cyan-200/45" />
-      <Orb sx={sx} sy={sy} fx={0.6} fy={-1.2} className="bottom-[-10%] left-[15%] h-[min(95vw,560px)] w-[min(95vw,560px)] bg-emerald-300/45" />
-      <Orb sx={sx} sy={sy} fx={-1} fy={-0.7} className="bottom-[20%] right-[10%] h-[400px] w-[400px] bg-teal-300/35" />
+      <Orb sx={sx} sy={sy} fx={0.55} fy={-1.1} className="bottom-[-8%] left-[12%] h-[min(90vw,520px)] w-[min(90vw,520px)] bg-emerald-300/45" />
 
       <motion.div
-        className="absolute inset-0 opacity-[0.35]"
-        animate={{ opacity: [0.28, 0.42, 0.28] }}
-        transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute inset-0 opacity-[0.32]"
+        animate={{ opacity: [0.26, 0.38, 0.26] }}
+        transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
         style={{
           background:
             "radial-gradient(ellipse 80% 50% at 50% 50%, rgba(56,189,248,0.12), transparent 70%)",
