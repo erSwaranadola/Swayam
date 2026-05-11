@@ -1,198 +1,280 @@
 "use client";
 
 import {
-  Eye,
-  Leaf,
-  Rocket,
-  Shield,
+  AnimatePresence,
+  LayoutGroup,
+  motion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
+import {
+  Compass,
+  Globe,
+  GraduationCap,
+  Heart,
+  Presentation,
   Sparkles,
   Users,
+  Zap,
 } from "lucide-react";
-import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useState } from "react";
 
-const cards = [
+const pillars = [
   {
-    icon: Leaf,
-    title: "Growth",
-    tag: "Level up",
-    description: "Skills and mindset that compound — workshops, mentorship, real momentum.",
-    accent: "from-teal-400/40 to-cyan-500/10",
-    glow: "shadow-[0_0_80px_rgba(45,212,191,0.15)]",
-    span: "md:col-span-5 md:mt-0 md:-ml-4",
+    key: "inclusion",
+    title: "Inclusion",
+    tagline: "Belonging first",
+    blurb: "Spaces designed so every young voice feels seen — not surveyed.",
+    detail:
+      "Programs and facilitation norms that prioritize accessibility, psychological safety, and peer respect — so momentum doesn’t come at anyone’s expense.",
+    gradient: "from-sky-500 to-cyan-600",
+    icon: Heart,
   },
   {
-    icon: Shield,
-    title: "Leadership",
-    tag: "Step forward",
-    description: "Youth-led projects and facilitation — ownership beats applause.",
-    accent: "from-cyan-400/35 to-blue-900/20",
-    glow: "shadow-[0_0_90px_rgba(34,211,238,0.12)]",
-    span: "md:col-span-7 md:mt-16 md:z-10",
-  },
-  {
-    icon: Users,
+    key: "community",
     title: "Community",
-    tag: "Belong",
-    description: "Circles that feel safe, loud, and alive — peers who push you kindly.",
-    accent: "from-emerald-400/30 to-teal-900/15",
-    glow: "shadow-[0_0_70px_rgba(52,211,153,0.14)]",
-    span: "md:col-span-6 md:-mt-8",
+    tagline: "Momentum together",
+    blurb: "Circles that feel alive — mentors as peers, peers as leaders.",
+    detail:
+      "Chapter rituals, shared storytelling, and cohort journeys that turn strangers into collaborators you’d trust with real ideas.",
+    gradient: "from-cyan-500 to-teal-600",
+    icon: Users,
   },
   {
-    icon: Rocket,
-    title: "Opportunities",
-    tag: "Open doors",
-    description: "Projects, partners, and pathways — built for curious doers.",
-    accent: "from-sky-400/25 to-cyan-900/15",
-    glow: "shadow-[0_0_85px_rgba(56,189,248,0.12)]",
-    span: "md:col-span-6 md:mt-10 md:ml-8",
+    key: "education",
+    title: "Education",
+    tagline: "Learning that lands",
+    blurb: "Sensitization that converts into habits — not handouts.",
+    detail:
+      "Workshops, labs, and reflective prompts that bridge insight → behavior across classrooms and neighborhoods.",
+    gradient: "from-teal-500 to-emerald-600",
+    icon: GraduationCap,
   },
   {
-    icon: Eye,
-    title: "Awareness",
-    tag: "See clearly",
-    description: "Sensitization that sticks — dialogue, empathy, and civic clarity.",
-    accent: "from-teal-500/25 to-emerald-900/20",
-    glow: "shadow-[0_0_75px_rgba(20,184,166,0.18)]",
-    span: "md:col-span-7 md:-mt-6",
-  },
-  {
+    key: "leadership",
+    title: "Leadership",
+    tagline: "Ownership beats applause",
+    blurb: "Youth-led facilitation with guardrails, not gatekeepers.",
+    detail:
+      "Project pods, chapter councils, and facilitation coaching — proof that responsibility grows capability.",
+    gradient: "from-emerald-500 to-green-600",
     icon: Sparkles,
-    title: "Impact",
-    tag: "Ripple out",
-    description: "Neighborhoods touched, habits shifted — proof you were here.",
-    accent: "from-cyan-400/35 to-green-900/15",
-    glow: "shadow-[0_0_95px_rgba(34,211,238,0.18)]",
-    span: "md:col-span-5 md:mt-4 md:-mr-6 md:z-10",
+  },
+  {
+    key: "workshops",
+    title: "Workshops",
+    tagline: "Hands-on ignition",
+    blurb: "Interactive sessions that leave participants energized, not exhausted.",
+    detail:
+      "Design sprints, dialogue arcs, and breakout rhythms tuned for attention spans — cinematic pacing, zero fluff.",
+    gradient: "from-sky-600 to-blue-700",
+    icon: Presentation,
+  },
+  {
+    key: "youth-action",
+    title: "Youth Action",
+    tagline: "Move now",
+    blurb: "Grassroots experiments that ship — posters, pilots, and neighborhood ripples.",
+    detail:
+      "Micro-grants, accountability buddies, and spotlight showcases so initiative compounds instead of fading.",
+    gradient: "from-blue-600 to-indigo-600",
+    icon: Zap,
+  },
+  {
+    key: "opportunities",
+    title: "Opportunities",
+    tagline: "Doors open wider",
+    blurb: "Partners, peers, and pathways that reward curiosity.",
+    detail:
+      "Cross-city swaps, mentor office hours, and project runway — curated introductions instead of cold portals.",
+    gradient: "from-indigo-500 to-violet-600",
+    icon: Compass,
+  },
+  {
+    key: "global-reach",
+    title: "Global Reach",
+    tagline: "Same pulse, many cities",
+    blurb: "Chapters learning from each other in real time.",
+    detail:
+      "Shared playbooks, async rituals, and seasonal gatherings — the movement feels borderless even when you’re local.",
+    gradient: "from-violet-500 to-fuchsia-600",
+    icon: Globe,
   },
 ];
 
-function TiltCard({
-  card,
+function PillarCard({
+  pillar,
   index,
+  open,
+  onToggle,
 }: {
-  card: (typeof cards)[0];
+  pillar: (typeof pillars)[0];
   index: number;
+  open: boolean;
+  onToggle: () => void;
 }) {
+  const cardRef = useRef<HTMLDivElement>(null);
   const [rx, setRx] = useState(0);
   const [ry, setRy] = useState(0);
-  const ref = useRef<HTMLDivElement>(null);
-  const Icon = card.icon;
+  const Icon = pillar.icon;
 
-  const onMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!ref.current) return;
-    const r = ref.current.getBoundingClientRect();
+  const onMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (!cardRef.current) return;
+    const r = cardRef.current.getBoundingClientRect();
     const px = (e.clientX - r.left) / r.width - 0.5;
     const py = (e.clientY - r.top) / r.height - 0.5;
-    setRy(px * 14);
-    setRx(-py * 14);
-  };
-
-  const onLeave = () => {
-    setRx(0);
-    setRy(0);
+    setRy(px * 11);
+    setRx(-py * 11);
   };
 
   return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 60 }}
+    <motion.article
+      layout
+      ref={cardRef}
+      initial={{ opacity: 0, y: 48 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-12%" }}
-      transition={{ duration: 0.65, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
-      className={`relative ${card.span}`}
-      style={{ perspective: 1200 }}
+      transition={{ duration: 0.65, delay: index * 0.05, ease: [0.22, 1, 0.36, 1] }}
+      className={`relative ${open ? "md:col-span-2 lg:col-span-2" : ""}`}
+      style={{ perspective: 1400 }}
     >
-      <motion.div
+      <motion.button
+        type="button"
+        layout
+        aria-expanded={open}
+        onClick={onToggle}
         onMouseMove={onMove}
-        onMouseLeave={onLeave}
-        whileHover={{ scale: 1.02 }}
-        style={{
-          transform: `perspective(1200px) rotateX(${rx}deg) rotateY(${ry}deg)`,
-          transformStyle: "preserve-3d",
+        onMouseLeave={() => {
+          setRx(0);
+          setRy(0);
         }}
-        className={`glass-dark relative overflow-hidden rounded-3xl p-8 md:p-10 ${card.glow} transition-shadow duration-300 hover:shadow-[0_0_100px_rgba(34,211,238,0.2)]`}
+        whileHover={{ scale: 1.01 }}
+        className="group relative w-full cursor-pointer overflow-hidden rounded-[1.75rem] border border-white/50 bg-white/55 p-8 text-left shadow-[0_24px_80px_rgba(14,165,233,0.08)] backdrop-blur-xl transition-shadow hover:shadow-[0_28px_90px_rgba(45,212,191,0.12)] md:p-9"
       >
-        <div
-          className={`pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-gradient-to-br ${card.accent} blur-3xl`}
-        />
-        <div className="pointer-events-none absolute inset-0 rounded-3xl ring-1 ring-teal-400/20" />
-
-        <div className="relative flex items-start justify-between gap-4">
+        <motion.div
+          style={{
+            rotateX: rx,
+            rotateY: ry,
+            transformStyle: "preserve-3d",
+          }}
+          transition={{ type: "spring", stiffness: 260, damping: 32 }}
+          className="relative"
+        >
           <div
-            className={`flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${card.accent} ring-1 ring-white/10`}
-          >
-            <Icon className="h-7 w-7 text-cyan-200" strokeWidth={1.5} />
+            className={`pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-gradient-to-br ${pillar.gradient} opacity-25 blur-3xl transition-opacity duration-500 group-hover:opacity-45`}
+          />
+
+          <div className="flex items-start justify-between gap-4">
+            <div
+              className={`flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${pillar.gradient} shadow-lg ring-1 ring-white/60`}
+            >
+              <Icon className="h-7 w-7 text-white" strokeWidth={1.6} />
+            </div>
+            <span className="rounded-full bg-sky-500/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-sky-800 ring-1 ring-sky-400/25">
+              {pillar.tagline}
+            </span>
           </div>
-          <span className="rounded-full bg-white/5 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-teal-300/90 ring-1 ring-teal-500/20">
-            {card.tag}
-          </span>
-        </div>
 
-        <h3 className="font-[family-name:var(--font-display)] relative mt-8 text-3xl font-bold tracking-tight text-white md:text-4xl">
-          {card.title}
-        </h3>
-        <p className="relative mt-4 max-w-md text-sm leading-relaxed text-slate-400 md:text-base">
-          {card.description}
-        </p>
+          <h3 className="font-[family-name:var(--font-display)] relative mt-7 text-2xl font-bold tracking-tight text-slate-900 md:text-3xl">
+            {pillar.title}
+          </h3>
+          <p className="relative mt-3 text-sm leading-relaxed text-slate-600 md:text-base">{pillar.blurb}</p>
 
-        <div className="pointer-events-none absolute bottom-4 right-4 h-24 w-24 rounded-full bg-cyan-400/10 blur-2xl" />
-      </motion.div>
-    </motion.div>
+          <AnimatePresence initial={false}>
+            {open ? (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: "auto" }}
+                exit={{ opacity: 0, height: 0 }}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                className="overflow-hidden"
+              >
+                <p className="mt-5 border-t border-sky-200/40 pt-5 text-sm leading-relaxed text-slate-600 md:text-[0.95rem]">
+                  {pillar.detail}
+                </p>
+                <p className="mt-4 text-xs font-semibold uppercase tracking-widest text-emerald-700">
+                  Tap again to collapse
+                </p>
+              </motion.div>
+            ) : null}
+          </AnimatePresence>
+
+          <div className="pointer-events-none absolute inset-0 rounded-[1.75rem] ring-1 ring-sky-200/50" />
+          <div
+            className={`pointer-events-none absolute -bottom-10 left-6 right-6 h-24 rounded-full bg-gradient-to-br ${pillar.gradient} opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-25`}
+          />
+        </motion.div>
+      </motion.button>
+    </motion.article>
   );
 }
 
 export function InteractiveCards() {
-  const sectionRef = useRef<HTMLElement>(null);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [openKey, setOpenKey] = useState<string | null>(null);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start end", "end start"],
   });
 
-  const meshY = useTransform(scrollYProgress, [0, 1], [80, -80]);
+  const bgY = useTransform(scrollYProgress, [0, 1], [80, -80]);
+  const bgY2 = useTransform(scrollYProgress, [0, 1], [-60, 60]);
 
   return (
     <section
-      id="pillars"
+      id="movement"
       ref={sectionRef}
-      className="relative z-[8] -mt-24 scroll-mt-24 pb-8 pt-12 md:-mt-32"
+      className="relative scroll-mt-24 overflow-hidden bg-gradient-to-b from-[#dbeafe]/90 via-[#e0f2fe] to-[#ccfbf1]/85 py-28 md:py-36"
     >
-      {/* Seamless blend from hero */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#060a12] via-[#070d18] to-[#050810]" />
       <motion.div
-        style={{ y: meshY }}
-        className="pointer-events-none absolute left-1/4 top-1/3 h-[500px] w-[80%] rounded-full bg-gradient-to-r from-teal-600/10 via-cyan-500/5 to-emerald-600/10 blur-[100px]"
+        style={{ y: bgY }}
+        className="pointer-events-none absolute left-[12%] top-24 h-[420px] w-[420px] rounded-full bg-sky-300/25 blur-[120px]"
+      />
+      <motion.div
+        style={{ y: bgY2 }}
+        className="pointer-events-none absolute bottom-32 right-[8%] h-[380px] w-[380px] rounded-full bg-emerald-300/25 blur-[110px]"
       />
 
-      <div className="relative mx-auto max-w-[1400px] px-6 md:px-12 lg:px-16">
+      <div className="pointer-events-none absolute inset-0 bg-noise opacity-35" />
+
+      <div className="relative z-10 mx-auto max-w-[1280px] px-6 md:px-12 lg:px-16">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="max-w-2xl"
+          viewport={{ once: true, margin: "-10%" }}
+          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+          className="mx-auto max-w-3xl text-center"
         >
-          <p className="text-xs font-semibold uppercase tracking-[0.35em] text-teal-400/80">
-            The movement
+          <p className="font-[family-name:var(--font-display)] text-xs font-semibold uppercase tracking-[0.35em] text-sky-700">
+            Explore the movement
           </p>
-          <h2 className="font-[family-name:var(--font-display)] mt-4 text-4xl font-extrabold leading-[1.05] text-white md:text-6xl lg:text-7xl">
-            Not a brochure.
-            <br />
-            <span className="bg-gradient-to-r from-teal-300 to-cyan-400 bg-clip-text text-transparent">
-              A living stack of purpose.
+          <h2 className="font-[family-name:var(--font-display)] mt-5 text-[clamp(2rem,5vw,3.5rem)] font-extrabold leading-[1.08] tracking-tight text-slate-900">
+            Eight threads.{" "}
+            <span className="bg-gradient-to-r from-sky-600 via-teal-600 to-emerald-600 bg-clip-text text-transparent">
+              One living story.
             </span>
           </h2>
+          <p className="mt-6 text-lg leading-relaxed text-slate-600 md:text-xl">
+            Tap a pillar — unfold how we build belonging, education, and courage without flattening it into a brochure.
+          </p>
         </motion.div>
 
-        <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-8 md:gap-y-10">
-          {cards.map((card, i) => (
-            <TiltCard key={card.title} card={card} index={i} />
-          ))}
-        </div>
+        <LayoutGroup>
+          <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
+            {pillars.map((pillar, index) => (
+              <PillarCard
+                key={pillar.key}
+                pillar={pillar}
+                index={index}
+                open={openKey === pillar.key}
+                onToggle={() => setOpenKey((k) => (k === pillar.key ? null : pillar.key))}
+              />
+            ))}
+          </div>
+        </LayoutGroup>
       </div>
 
-      <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#050810] to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#cffafe]/40 to-transparent" />
     </section>
   );
 }

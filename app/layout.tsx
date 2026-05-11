@@ -1,23 +1,24 @@
 import type { Metadata } from "next";
-import { DM_Sans, Syne } from "next/font/google";
+import { DM_Sans, Outfit } from "next/font/google";
+import { SmoothScrollProvider } from "./components/SmoothScrollProvider";
 import "./globals.css";
 
-const syne = Syne({
+const outfit = Outfit({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
+  weight: ["500", "600", "700", "800"],
 });
 
 const dmSans = DM_Sans({
   variable: "--font-body",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "Swayam Initiative — Build. Grow. Lead.",
+  title: "Swayam Initiative — Young people building meaningful change together",
   description:
-    "Student-led movement for awareness, leadership, and positive impact among youth.",
+    "A cinematic, youth-led movement for inclusion, leadership, and grassroots impact — immersive journeys, global chapters, lived stories.",
 };
 
 export default function RootLayout({
@@ -26,9 +27,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${syne.variable} ${dmSans.variable}`}>
-      <body className="min-h-screen bg-[#060a12] font-[family-name:var(--font-body)] antialiased text-slate-200">
-        {children}
+    <html lang="en" className={`${outfit.variable} ${dmSans.variable}`}>
+      <body className="min-h-screen bg-[var(--swayam-surface)] font-[family-name:var(--font-body)] antialiased text-[var(--swayam-ink)]">
+        <SmoothScrollProvider>{children}</SmoothScrollProvider>
       </body>
     </html>
   );

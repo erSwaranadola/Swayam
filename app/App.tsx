@@ -1,21 +1,29 @@
-"use client";
-
-import { HeroSection } from "./components/HeroSection";
-import { InteractiveCards } from "./components/InteractiveCards";
-import { ImpactStats } from "./components/ImpactStats";
-import { StudentSpotlight } from "./components/StudentSpotlight";
-import { Footer } from "./components/Footer";
 import { CursorGlow } from "./components/CursorGlow";
+import { Footer } from "./components/Footer";
+import { GetInvolved } from "./components/GetInvolved";
+import { GlobalFootprint } from "./components/GlobalFootprint";
+import { HeroSection } from "./components/HeroSection";
+import { ImpactStats } from "./components/ImpactStats";
+import { InteractiveCards } from "./components/InteractiveCards";
+import { LivingAtmosphere } from "./components/LivingAtmosphere";
+import { MovementTimeline } from "./components/MovementTimeline";
+import { StudentSpotlight } from "./components/StudentSpotlight";
 
 export default function App() {
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-[#060a12]">
+    <div className="relative min-h-screen overflow-x-hidden">
+      <LivingAtmosphere />
       <CursorGlow />
-      <HeroSection />
-      <InteractiveCards />
-      <ImpactStats />
-      <StudentSpotlight />
-      <Footer />
+      <main className="relative z-10">
+        <HeroSection />
+        <InteractiveCards />
+        <ImpactStats />
+        <GlobalFootprint />
+        <StudentSpotlight />
+        <MovementTimeline />
+        <GetInvolved />
+        <Footer />
+      </main>
     </div>
   );
 }
