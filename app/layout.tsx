@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { DM_Sans, Outfit } from "next/font/google";
-import { SmoothScrollProvider } from "./components/SmoothScrollProvider";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -29,7 +28,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${outfit.variable} ${dmSans.variable}`}>
       <body className="min-h-screen bg-[var(--swayam-surface)] font-[family-name:var(--font-body)] antialiased text-[var(--swayam-ink)]">
-        <SmoothScrollProvider>{children}</SmoothScrollProvider>
+        {children}
       </body>
     </html>
   );

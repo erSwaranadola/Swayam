@@ -1,8 +1,7 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { Calendar } from "lucide-react";
-import { useRef } from "react";
 
 const accents = [
   { glow: "bg-sky-400/45", ring: "border-sky-200/90", icon: "text-sky-600" },
@@ -75,18 +74,12 @@ function EventRow({
       transition={{ duration: 0.55, delay: index * 0.05, ease: [0.22, 1, 0.36, 1] }}
     >
       <motion.div
-        className="group/card relative flex items-start gap-4 overflow-hidden rounded-2xl border border-white/55 bg-white/50 py-4 pl-4 pr-4 shadow-[0_10px_42px_rgba(15,23,42,0.07),inset_0_1px_0_rgba(255,255,255,0.65)] backdrop-blur-2xl transition-[border-color,background-color] duration-300 will-change-transform hover:border-sky-400/55 hover:bg-white/65 md:items-center md:gap-5 md:rounded-[1.35rem] md:py-5 md:pl-5 md:pr-6"
-        whileHover={{
-          y: -12,
-          scale: 1.022,
-          boxShadow:
-            "0 32px 85px rgba(14, 165, 233, 0.22), 0 14px 44px rgba(45, 212, 191, 0.14), inset 0 1px 0 rgba(255,255,255,0.82)",
-          transition: { type: "spring", stiffness: 440, damping: 23, mass: 0.55 },
-        }}
+        className="group/card relative flex items-start gap-4 overflow-hidden rounded-2xl border border-white/55 bg-white/55 py-4 pl-4 pr-4 shadow-[0_10px_42px_rgba(15,23,42,0.07),inset_0_1px_0_rgba(255,255,255,0.65)] backdrop-blur-md transition-[border-color,background-color,transform,box-shadow] duration-200 hover:border-sky-400/55 hover:bg-white/68 md:items-center md:gap-5 md:rounded-[1.35rem] md:py-5 md:pl-5 md:pr-6"
+        whileHover={{ y: -3 }}
       >
         <div className="relative shrink-0 transition-transform duration-300 group-hover/card:scale-[1.07]">
           <div
-            className={`pointer-events-none absolute left-1/2 top-1/2 h-[4.5rem] w-[4.5rem] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-80 blur-2xl transition-opacity duration-300 group-hover/card:opacity-100 ${accent.glow}`}
+            className={`pointer-events-none absolute left-1/2 top-1/2 h-[4.5rem] w-[4.5rem] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-80 blur-xl transition-opacity duration-300 group-hover/card:opacity-100 ${accent.glow}`}
           />
           <div
             className={`relative flex h-[52px] w-[52px] items-center justify-center rounded-full border bg-white/65 shadow-sm backdrop-blur-sm md:h-14 md:w-14 ${accent.ring}`}
@@ -109,29 +102,13 @@ function EventRow({
 }
 
 export function InteractiveCards() {
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-
-  const bgY = useTransform(scrollYProgress, [0, 1], [80, -80]);
-  const bgY2 = useTransform(scrollYProgress, [0, 1], [-60, 60]);
-
   return (
     <section
       id="movement"
-      ref={sectionRef}
       className="relative scroll-mt-24 overflow-hidden bg-gradient-to-b from-[#dbeafe]/90 via-[#e0f2fe] to-[#ccfbf1]/85 py-28 md:py-36"
     >
-      <motion.div
-        style={{ y: bgY }}
-        className="pointer-events-none absolute left-[12%] top-24 h-[420px] w-[420px] rounded-full bg-sky-300/25 blur-[120px]"
-      />
-      <motion.div
-        style={{ y: bgY2 }}
-        className="pointer-events-none absolute bottom-32 right-[8%] h-[380px] w-[380px] rounded-full bg-emerald-300/25 blur-[110px]"
-      />
+      <div className="pointer-events-none absolute left-[12%] top-24 h-[420px] w-[420px] rounded-full bg-sky-300/25 blur-[64px]" />
+      <div className="pointer-events-none absolute bottom-32 right-[8%] h-[380px] w-[380px] rounded-full bg-emerald-300/25 blur-[56px]" />
 
       <div className="pointer-events-none absolute inset-0 bg-noise opacity-35" />
 

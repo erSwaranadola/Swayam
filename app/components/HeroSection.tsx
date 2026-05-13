@@ -1,27 +1,8 @@
 "use client";
 
-import { motion, useScroll, useTransform, type Variants } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import type { CSSProperties } from "react";
-import { useMemo, useRef } from "react";
 import { MagneticButton } from "./MagneticButton";
-
-function phash(i: number, salt: number) {
-  const x = Math.sin(i * 12.9898 + salt * 78.233) * 43758.5453;
-  return x - Math.floor(x);
-}
-
-function px(n: number) {
-  return `${Number(n.toFixed(4))}px`;
-}
-
-function pct(n: number) {
-  return `${Number((n * 100).toFixed(4))}%`;
-}
-
-function sec(n: number) {
-  return `${Number(n.toFixed(2))}s`;
-}
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 36 },
@@ -29,88 +10,22 @@ const fadeUp: Variants = {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.85,
-      delay: 0.08 * i,
+      duration: 0.65,
+      delay: 0.06 * i,
       ease: [0.22, 1, 0.36, 1] as [number, number, number, number],
     },
   }),
 };
 
 export function HeroSection() {
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end start"],
-  });
-
-  const opacity = useTransform(scrollYProgress, [0, 0.55], [1, 0]);
-  const scale = useTransform(scrollYProgress, [0, 0.45], [1, 0.92]);
-  const yContent = useTransform(scrollYProgress, [0, 1], [0, 120]);
-  const orb1Y = useTransform(scrollYProgress, [0, 1], [0, 180]);
-  const orb2Y = useTransform(scrollYProgress, [0, 1], [0, -120]);
-
-  const particles = useMemo(
-    () =>
-      [...Array(22)].map((_, i) => ({
-        i,
-        left: pct(phash(i, 1)),
-        top: pct(phash(i, 2)),
-        size: px(1 + phash(i, 5) * 2.5),
-        dur: sec(5 + phash(i, 3) * 6),
-        delay: sec(phash(i, 4) * 4),
-        drift: px(18 + phash(i, 6) * 40),
-      })),
-    [],
-  );
-
   return (
-    <section
-      ref={sectionRef}
-      className="relative flex min-h-[100dvh] items-center justify-center overflow-hidden py-24"
-    >
+    <section className="relative flex min-h-[100dvh] flex-col items-center justify-center overflow-hidden py-24">
       <div className="pointer-events-none absolute inset-0 bg-noise opacity-45" />
 
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        {particles.map((p) => (
-          <motion.span
-            key={p.i}
-            className="absolute rounded-full bg-sky-400/35"
-            style={
-              {
-                width: p.size,
-                height: p.size,
-                left: p.left,
-                top: p.top,
-                ["--drift" as string]: p.drift,
-              } as CSSProperties
-            }
-            animate={{
-              y: [0, -32, 0],
-              opacity: [0.15, 0.55, 0.15],
-            }}
-            transition={{
-              duration: parseFloat(p.dur) || 8,
-              repeat: Infinity,
-              delay: parseFloat(p.delay) || 0,
-              ease: "easeInOut",
-            }}
-          />
-        ))}
-      </div>
+      <div className="pointer-events-none absolute -left-32 top-1/4 h-[min(100vw,520px)] w-[min(100vw,520px)] rounded-full bg-sky-300/32 blur-[48px]" />
+      <div className="pointer-events-none absolute -right-24 bottom-1/4 h-[min(90vw,480px)] w-[min(90vw,480px)] rounded-full bg-emerald-300/30 blur-[44px]" />
 
-      <motion.div
-        style={{ y: orb1Y }}
-        className="pointer-events-none absolute -left-32 top-1/4 h-[min(100vw,520px)] w-[min(100vw,520px)] rounded-full bg-sky-300/35 blur-[120px]"
-      />
-      <motion.div
-        style={{ y: orb2Y }}
-        className="pointer-events-none absolute -right-24 bottom-1/4 h-[min(90vw,480px)] w-[min(90vw,480px)] rounded-full bg-emerald-300/35 blur-[110px]"
-      />
-
-      <motion.div
-        style={{ opacity, scale, y: yContent }}
-        className="relative z-10 mx-auto max-w-5xl px-6 text-center"
-      >
+      <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center px-6 text-center">
         <motion.p
           custom={0}
           initial="hidden"
@@ -118,7 +33,7 @@ export function HeroSection() {
           variants={fadeUp}
           className="font-[family-name:var(--font-display)] text-xs font-semibold uppercase tracking-[0.35em] text-sky-700 md:text-sm"
         >
-          A global youth movement
+          YOUTH LED LGBT+ INCLUSION
         </motion.p>
 
         <motion.h1
@@ -126,13 +41,11 @@ export function HeroSection() {
           initial="hidden"
           animate="show"
           variants={fadeUp}
-          className="font-[family-name:var(--font-display)] mt-8 text-[clamp(2.6rem,9vw,5.5rem)] font-extrabold leading-[1.02] tracking-tight text-slate-900"
+          className="font-[family-name:var(--font-display)] mt-8 flex w-full justify-center text-[clamp(3.75rem,17vw,10rem)] font-extrabold leading-[0.95]"
         >
-          <span className="block">Young people building</span>
-          <span className="block bg-gradient-to-r from-sky-600 via-cyan-600 to-emerald-600 bg-clip-text text-transparent">
-            meaningful change
+          <span className="inline-block bg-gradient-to-br from-sky-500 via-teal-500 to-emerald-600 bg-clip-text px-[0.035em] text-transparent tracking-[0.06em] sm:tracking-[0.1em] sm:px-[0.05em] md:tracking-[0.13em] md:px-[0.065em]">
+            SWAYAM
           </span>
-          <span className="block text-slate-800">together.</span>
         </motion.h1>
 
         <motion.p
@@ -142,8 +55,8 @@ export function HeroSection() {
           variants={fadeUp}
           className="mx-auto mt-10 max-w-2xl text-lg font-medium leading-relaxed text-slate-600 md:text-xl"
         >
-          Immerse yourself in a living community — curious, connected, and turning hope into action across cities and
-          campuses.
+          A youth-led initiative working across countries to foster dignity, understanding, and inclusion through
+          education and dialogue.
         </motion.p>
 
         <motion.div
@@ -197,7 +110,7 @@ export function HeroSection() {
             </div>
           ))}
         </motion.div>
-      </motion.div>
+      </div>
     </section>
   );
 }

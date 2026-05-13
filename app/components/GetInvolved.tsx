@@ -1,39 +1,36 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { Handshake, Heart, UserPlus, type LucideIcon } from "lucide-react";
 import { MagneticButton } from "./MagneticButton";
 
-const paths = [
+const paths: {
+  title: string;
+  audience: string;
+  line: string;
+  href: string;
+  Icon: LucideIcon;
+}[] = [
   {
-    title: "Students",
-    line: "Lead a circle, host a lab, or bring Swayam to your campus with our playbooks.",
-    tag: "Start here",
+    title: "Partner With Us",
+    audience: "For NGOs, institutions, and organisations",
+    line: "Collaborate with us to bring gender sensitisation and re-skilling to your community.",
+    href: "mailto:hello@swayam.example?subject=Partner%20With%20Us",
+    Icon: Handshake,
   },
   {
-    title: "Volunteers",
-    line: "Mentor, facilitate, or capture stories — we match your time to high-trust moments.",
-    tag: "Offer time",
+    title: "Volunteer With Us",
+    audience: "For youth, facilitators, and organisers",
+    line: "Join our team to facilitate sessions and lead initiatives across the globe.",
+    href: "mailto:hello@swayam.example?subject=Volunteer%20With%20Us",
+    Icon: UserPlus,
   },
   {
-    title: "NGOs & partners",
-    line: "Co-design programs with shared metrics and youth co-leadership from day one.",
-    tag: "Collaborate",
-  },
-  {
-    title: "Schools",
-    line: "Bring sensitization and leadership arcs into assemblies without feeling corporate.",
-    tag: "For educators",
-  },
-  {
-    title: "Donors & allies",
-    line: "Fund cohort journeys that foreground dignity, creativity, and measurable change.",
-    tag: "Invest",
-  },
-  {
-    title: "Community hosts",
-    line: "Open your space for intimate gatherings where honest dialogue actually scales.",
-    tag: "Host",
+    title: "Support Our Work",
+    audience: "For donors & collaborators",
+    line: "Help us expand our reach and impact in building more inclusive communities.",
+    href: "mailto:hello@swayam.example?subject=Support%20Our%20Work",
+    Icon: Heart,
   },
 ];
 
@@ -68,34 +65,42 @@ export function GetInvolved() {
           </p>
         </motion.div>
 
-        <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {paths.map((p, i) => (
-            <motion.div
-              key={p.title}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.55, delay: i * 0.06 }}
-              whileHover={{ y: -10 }}
-              className="group relative overflow-hidden rounded-[1.75rem] border border-white/55 bg-white/55 p-8 shadow-[0_24px_70px_rgba(14,165,233,0.09)] backdrop-blur-xl md:p-9"
-            >
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-sky-400/0 via-transparent to-emerald-400/10 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-              <span className="inline-flex rounded-full bg-emerald-500/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.22em] text-emerald-800 ring-1 ring-emerald-500/25">
-                {p.tag}
-              </span>
-              <h3 className="font-[family-name:var(--font-display)] relative mt-6 text-2xl font-bold text-slate-900">
-                {p.title}
-              </h3>
-              <p className="relative mt-4 text-sm leading-relaxed text-slate-600 md:text-base">{p.line}</p>
-              <MagneticButton
-                href="mailto:hello@swayam.example?subject=Swayam%20%E2%80%94%20get%20involved"
-                className="relative mt-8 inline-flex items-center gap-2 text-sm font-semibold text-sky-800 transition hover:text-teal-700"
+        <div className="mx-auto mt-16 grid max-w-6xl grid-cols-1 items-stretch gap-8 lg:grid-cols-3 lg:gap-6 xl:gap-8">
+          {paths.map((p, i) => {
+            const { Icon } = p;
+            return (
+              <motion.article
+                key={p.title}
+                initial={{ opacity: 0, y: 36 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.55, delay: i * 0.08 }}
+                whileHover={{ y: -4 }}
+                className="group relative flex min-h-[26rem] flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-9 shadow-[0_12px_48px_rgba(15,23,42,0.06)] md:min-h-[28rem] lg:min-h-[30rem]"
               >
-                Raise your hand
-                <ArrowUpRight className="h-4 w-4" strokeWidth={2.25} />
-              </MagneticButton>
-            </motion.div>
-          ))}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-sky-400/[0.04] via-transparent to-emerald-400/[0.05] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                <div className="relative flex h-full flex-col">
+                  <div className="mb-6 inline-flex rounded-xl bg-sky-100 p-3.5 ring-1 ring-sky-200/60">
+                    <Icon className="h-7 w-7 text-sky-600" strokeWidth={2} aria-hidden />
+                  </div>
+                  <h3 className="font-[family-name:var(--font-display)] text-xl font-bold text-slate-900 md:text-[1.375rem]">
+                    {p.title}
+                  </h3>
+                  <p className="mt-2 font-[family-name:var(--font-display)] text-sm font-semibold leading-snug text-sky-600 md:text-[0.9375rem]">
+                    {p.audience}
+                  </p>
+                  <p className="mt-5 flex-1 text-[0.9375rem] leading-relaxed text-slate-600 md:text-base">{p.line}</p>
+                  <MagneticButton
+                    href={p.href}
+                    strength={0}
+                    className="relative mt-8 flex w-full shrink-0 items-center justify-center rounded-xl bg-sky-500 px-5 py-3.5 text-center text-sm font-semibold text-white shadow-md transition hover:bg-sky-600 active:bg-sky-700"
+                  >
+                    Learn More
+                  </MagneticButton>
+                </div>
+              </motion.article>
+            );
+          })}
         </div>
       </div>
     </section>
