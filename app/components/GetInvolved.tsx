@@ -60,12 +60,9 @@ export function GetInvolved() {
               your doorway in.
             </span>
           </h2>
-          <p className="mt-6 text-lg text-slate-600 md:text-xl">
-            Several welcoming paths — same ethos. Pick what fits your energy right now.
-          </p>
         </motion.div>
 
-        <div className="mx-auto mt-16 grid max-w-6xl grid-cols-1 items-stretch gap-8 lg:grid-cols-3 lg:gap-6 xl:gap-8">
+        <div className="mx-auto mt-14 grid max-w-6xl grid-cols-1 items-stretch gap-8 md:mt-16 lg:grid-cols-3 lg:gap-6 xl:gap-8">
           {paths.map((p, i) => {
             const { Icon } = p;
             return (
@@ -76,26 +73,37 @@ export function GetInvolved() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.55, delay: i * 0.08 }}
                 whileHover={{ y: -4 }}
-                className="group relative flex min-h-[26rem] flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-9 shadow-[0_12px_48px_rgba(15,23,42,0.06)] md:min-h-[28rem] lg:min-h-[30rem]"
+                className="group relative flex min-h-[26rem] flex-col overflow-hidden rounded-[1.85rem] border border-white/50 bg-white/45 shadow-[0_24px_80px_rgba(14,165,233,0.12),inset_0_1px_0_rgba(255,255,255,0.6)] backdrop-blur-xl md:min-h-[28rem] lg:min-h-[30rem]"
               >
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-sky-400/[0.04] via-transparent to-emerald-400/[0.05] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                <div className="relative flex h-full flex-col">
-                  <div className="mb-6 inline-flex rounded-xl bg-sky-100 p-3.5 ring-1 ring-sky-200/60">
-                    <Icon className="h-7 w-7 text-sky-600" strokeWidth={2} aria-hidden />
-                  </div>
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-sky-400/55 to-transparent" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-sky-400/10 via-transparent to-emerald-400/12 opacity-60 transition-opacity duration-500 group-hover:opacity-[0.92]" />
+
+                <div className="relative flex h-full flex-col p-9">
+                  <Icon
+                    className="mb-6 h-8 w-8 shrink-0 text-sky-600 transition-colors group-hover:text-sky-700"
+                    strokeWidth={2}
+                    aria-hidden
+                  />
                   <h3 className="font-[family-name:var(--font-display)] text-xl font-bold text-slate-900 md:text-[1.375rem]">
                     {p.title}
                   </h3>
-                  <p className="mt-2 font-[family-name:var(--font-display)] text-sm font-semibold leading-snug text-sky-600 md:text-[0.9375rem]">
+                  <p className="mt-2 font-[family-name:var(--font-display)] text-sm font-semibold leading-snug text-sky-700 md:text-[0.9375rem]">
                     {p.audience}
                   </p>
                   <p className="mt-5 flex-1 text-[0.9375rem] leading-relaxed text-slate-600 md:text-base">{p.line}</p>
+
                   <MagneticButton
                     href={p.href}
                     strength={0}
-                    className="relative mt-8 flex w-full shrink-0 items-center justify-center rounded-xl bg-sky-500 px-5 py-3.5 text-center text-sm font-semibold text-white shadow-md transition hover:bg-sky-600 active:bg-sky-700"
+                    className="group/btn relative mt-8 inline-flex w-full shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/55 bg-[linear-gradient(135deg,rgba(255,255,255,0.16),rgba(255,255,255,0.04))] px-5 py-3.5 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.5),inset_0_-1px_0_rgba(14,165,233,0.18),0_16px_48px_rgba(14,165,233,0.22)] backdrop-blur-2xl backdrop-saturate-150 transition hover:border-white/75 hover:bg-[linear-gradient(135deg,rgba(255,255,255,0.24),rgba(255,255,255,0.07))] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_20px_56px_rgba(45,212,191,0.26)] active:translate-y-[0.5px]"
                   >
-                    Learn More
+                    <span className="pointer-events-none absolute inset-0 bg-gradient-to-br from-sky-600/58 via-teal-600/38 to-emerald-700/50" />
+                    <span className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/15 via-white/5 to-transparent opacity-58" />
+                    <span className="pointer-events-none absolute inset-x-3 top-0 h-px rounded-full bg-gradient-to-r from-transparent via-white/80 to-transparent" />
+                    <span className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/25 to-transparent opacity-0 transition-opacity duration-300 group-hover/btn:opacity-100" />
+                    <span className="relative z-[1] tracking-wide drop-shadow-[0_1px_10px_rgba(8,47,73,0.45)]">
+                      Learn More
+                    </span>
                   </MagneticButton>
                 </div>
               </motion.article>

@@ -66,12 +66,9 @@ export function ImpactStats() {
               builds trust.
             </span>
           </h2>
-          <p className="mt-6 text-lg leading-relaxed text-slate-600 md:text-xl">
-            Replace figures with your verified numbers anytime — the rhythm stays cinematic.
-          </p>
         </motion.div>
 
-        <div className="mt-20 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5 lg:gap-4">
+        <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:mt-16 lg:grid-cols-5 lg:gap-4">
           {stats.map((s, i) => (
             <motion.div
               key={s.label}

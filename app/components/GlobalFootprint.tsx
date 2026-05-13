@@ -182,9 +182,6 @@ export function GlobalFootprint() {
               Many hemispheres.
             </span>
           </h2>
-          <p className="mt-6 text-lg text-slate-600 md:text-xl">
-            Glowing nodes pulse where chapters collaborate — proof that youth-led energy doesn’t stop at a border.
-          </p>
         </motion.div>
 
         <div
