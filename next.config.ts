@@ -1,7 +1,20 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  /** Smaller Docker / VPS deploys: copy `.next/static` next to the standalone server. */
+  output: "standalone",
+
+  reactStrictMode: true,
+  poweredByHeader: false,
+
+  experimental: {
+    optimizePackageImports: ["lucide-react"],
+  },
+
   images: {
+    formats: ["image/avif", "image/webp"],
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     remotePatterns: [
       {
         protocol: "https",

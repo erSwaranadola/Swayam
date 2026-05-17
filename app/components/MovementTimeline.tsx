@@ -1,11 +1,7 @@
 "use client";
 
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion } from "framer-motion";
 import { useEffect, useRef } from "react";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const milestones = [
   { date: "26 January", title: "Mumbai Pride Parade" },
@@ -25,22 +21,38 @@ export function MovementTimeline() {
     const section = sectionRef.current;
     if (!path || !section) return;
 
-    const length = path.getTotalLength();
-    path.style.strokeDasharray = `${length}`;
-    path.style.strokeDashoffset = `${length}`;
+    let cancelled = false;
+    let killTrigger: (() => void) | undefined;
 
-    const trigger = ScrollTrigger.create({
-      trigger: section,
-      start: "top 75%",
-      end: "bottom 35%",
-      scrub: 0.25,
-      onUpdate: (self) => {
-        path.style.strokeDashoffset = `${length * (1 - self.progress)}`;
-      },
-    });
-    ScrollTrigger.refresh();
+    void (async () => {
+      const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([
+        import("gsap"),
+        import("gsap/ScrollTrigger"),
+      ]);
+      if (cancelled) return;
+      gsap.registerPlugin(ScrollTrigger);
 
-    return () => trigger.kill();
+      const length = path.getTotalLength();
+      path.style.strokeDasharray = `${length}`;
+      path.style.strokeDashoffset = `${length}`;
+
+      const trigger = ScrollTrigger.create({
+        trigger: section,
+        start: "top 75%",
+        end: "bottom 35%",
+        scrub: 0.25,
+        onUpdate: (self) => {
+          path.style.strokeDashoffset = `${length * (1 - self.progress)}`;
+        },
+      });
+      ScrollTrigger.refresh();
+      killTrigger = () => trigger.kill();
+    })();
+
+    return () => {
+      cancelled = true;
+      killTrigger?.();
+    };
   }, []);
 
   return (

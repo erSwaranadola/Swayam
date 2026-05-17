@@ -131,7 +131,7 @@ export function FluidCursor() {
 
     tx.set(window.innerWidth / 2);
     ty.set(window.innerHeight / 2);
-    setShow(true);
+    queueMicrotask(() => setShow(true));
 
     const sync = (e: PointerEvent) => {
       tx.set(e.clientX);
